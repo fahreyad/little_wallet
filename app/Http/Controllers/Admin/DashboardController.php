@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\IncomeSource;
+use App\Models\InventoryProduct;
 use App\Models\Profit;
 use Carbon\Carbon;
 use Illuminate\View\View;
@@ -28,6 +29,10 @@ class DashboardController extends Controller
 
         $totalInvestedAmount = IncomeSource::sum('investment_amount');
 
+        $inventoryProductTotal = InventoryProduct::count();
+        $lowStockProducts = InventoryProduct::whereColumn('quantity', '<=', 'reorder_level')->count();
+        $totalInventoryValue = InventoryProduct::selectRaw('sum(quantity * unit_cost) as total')->value('total') ?? 0;
+
         $recentProfits = Profit::with('incomeSource')
             ->latest()
             ->limit(10)
@@ -46,6 +51,9 @@ class DashboardController extends Controller
             'totalProfit',
             'incomeSourceTotal',
             'totalInvestedAmount',
+            'inventoryProductTotal',
+            'lowStockProducts',
+            'totalInventoryValue',
             'recentProfits',
             'monthlyChart'
         ));

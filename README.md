@@ -5,9 +5,13 @@ A Laravel-based admin panel and REST API for tracking income sources, profit amo
 ## Features
 
 - **Admin Panel** (web)
-  - Dashboard with monthly profit summary and charts
+  - Dashboard with monthly profit summary, inventory summary, and charts
   - Income source management (CRUD)
   - Profit entry management with amount + total amount
+  - Inventory management (CRUD)
+    - Products linked to income sources as categories
+    - Stock-in / stock-out movements
+    - Low-stock alerts
   - Monthly reports by year
   - Detailed monthly breakdown
 - **REST API** (JSON)
@@ -86,6 +90,19 @@ PUT    /api/profits/{id}
 DELETE /api/profits/{id}
 ```
 
+### Inventory (Web Panel)
+
+The inventory module is available in the admin web panel:
+
+- **Products**: `/inventory-products`
+  - List, create, edit, and delete products
+  - Products are categorized by income source
+  - Tracks SKU, stock quantity, unit cost, unit price, and reorder level
+- **Stock Movements**: `/inventory-stock-movements`
+  - Record stock-in and stock-out transactions
+  - Reverse movements to restore stock levels
+  - Filter by product and movement type
+
 Example profit payload:
 
 ```json
@@ -131,9 +148,9 @@ GET /api/reports/summary?year=2026
 
 ## Technology Stack
 
-- Laravel 11
+- Laravel 13
 - Laravel Sanctum (API auth)
-- SQLite (default)
+- MySQL
 - Bootstrap 5 (admin UI)
 - Docker + Docker Compose
 - Nginx + PHP-FPM

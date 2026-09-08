@@ -279,6 +279,12 @@
                     </a>
                 </li>
                 <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('inventory-products.*') || request()->routeIs('inventory-stock-movements.*') ? 'active' : '' }}" href="{{ route('inventory-products.index') }}">
+                        <i class="bi bi-box-seam"></i>
+                        <span>Inventory</span>
+                    </a>
+                </li>
+                <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('reports.*') ? 'active' : '' }}" href="{{ route('reports.index') }}">
                         <i class="bi bi-file-earmark-bar-graph"></i>
                         <span>Reports</span>
@@ -344,6 +350,11 @@
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('profits.*') ? 'active' : '' }}" href="{{ route('profits.index') }}">
                                 <i class="bi bi-graph-up-arrow"></i> Profits
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('inventory-products.*') || request()->routeIs('inventory-stock-movements.*') ? 'active' : '' }}" href="{{ route('inventory-products.index') }}">
+                                <i class="bi bi-box-seam"></i> Inventory
                             </a>
                         </li>
                         <li class="nav-item">

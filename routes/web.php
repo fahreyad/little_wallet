@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\IncomeSourceController;
+use App\Http\Controllers\Admin\InventoryProductController;
+use App\Http\Controllers\Admin\InventoryStockMovementController;
 use App\Http\Controllers\Admin\ProfitController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
@@ -23,6 +25,9 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('income-sources', IncomeSourceController::class);
     Route::resource('profits', ProfitController::class);
+    Route::resource('inventory-products', InventoryProductController::class);
+    Route::resource('inventory-stock-movements', InventoryStockMovementController::class)->only(['index', 'create', 'store', 'destroy']);
+
     Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
     Route::get('reports/monthly/{month}', [ReportController::class, 'monthly'])->name('reports.monthly');
 });

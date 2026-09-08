@@ -26,4 +26,9 @@ class IncomeSource extends Model
     {
         return $this->hasMany(Profit::class);
     }
+
+    public function inventoryProducts(): HasMany
+    {
+        return $this->hasMany(InventoryProduct::class);
+    }
 }
