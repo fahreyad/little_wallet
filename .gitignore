@@ -34,3 +34,4 @@ yarn-error.log
 /database/*.sqlite-wal
 /database/*.sqlite-shm
 little_wallet_seed.sql
+deploy.zip

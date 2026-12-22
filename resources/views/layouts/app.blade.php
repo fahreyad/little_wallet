@@ -179,6 +179,21 @@
             color: var(--bs-secondary-color);
         }
 
+        /* .table-light in dark mode: dark header instead of the light one */
+        [data-bs-theme="dark"] .table-light {
+            --bs-table-color: var(--bs-secondary-color);
+            --bs-table-bg: var(--bs-tertiary-bg);
+            --bs-table-border-color: var(--bs-border-color);
+            --bs-table-striped-bg: var(--bs-secondary-bg);
+            --bs-table-striped-color: var(--bs-body-color);
+            --bs-table-active-bg: var(--bs-secondary-bg);
+            --bs-table-active-color: var(--bs-body-color);
+            --bs-table-hover-bg: var(--bs-secondary-bg);
+            --bs-table-hover-color: var(--bs-body-color);
+            color: var(--bs-table-color);
+            border-color: var(--bs-table-border-color);
+        }
+
         .theme-toggle {
             width: 2.5rem;
             height: 2.5rem;
@@ -248,6 +263,21 @@
                 display: none !important;
             }
         }
+        /* Pagination (Bootstrap 5 paginator) */
+        .card-footer nav p,
+        .card-footer .pagination { margin-bottom: 0; }
+        .card-footer nav { align-items: center; }
+        .pagination { gap: .25rem; }
+        .pagination .page-link {
+            border-radius: .5rem !important;
+            min-width: 2.25rem;
+            text-align: center;
+            border-color: var(--bs-border-color);
+            color: var(--bs-body-color);
+        }
+        .pagination .page-link:hover { background-color: rgba(var(--bs-primary-rgb), 0.08); color: var(--bs-primary); }
+        .pagination .page-item.active .page-link { background-color: var(--bs-primary); border-color: var(--bs-primary); color: #fff; }
+        .pagination .page-item.disabled .page-link { opacity: .55; }
     </style>
     @stack('styles')
 </head>
@@ -273,15 +303,15 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('profits.*') ? 'active' : '' }}" href="{{ route('profits.index') }}">
-                        <i class="bi bi-graph-up-arrow"></i>
-                        <span>Profits</span>
+                    <a class="nav-link {{ request()->routeIs('investors.*') ? 'active' : '' }}" href="{{ route('investors.index') }}">
+                        <i class="bi bi-person-badge"></i>
+                        <span>Investors</span>
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('inventory-products.*') || request()->routeIs('inventory-stock-movements.*') ? 'active' : '' }}" href="{{ route('inventory-products.index') }}">
-                        <i class="bi bi-box-seam"></i>
-                        <span>Inventory</span>
+                    <a class="nav-link {{ request()->routeIs('profits.*') ? 'active' : '' }}" href="{{ route('profits.index') }}">
+                        <i class="bi bi-graph-up-arrow"></i>
+                        <span>Profits</span>
                     </a>
                 </li>
                 <li class="nav-item">
@@ -348,13 +378,13 @@
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('profits.*') ? 'active' : '' }}" href="{{ route('profits.index') }}">
-                                <i class="bi bi-graph-up-arrow"></i> Profits
+                            <a class="nav-link {{ request()->routeIs('investors.*') ? 'active' : '' }}" href="{{ route('investors.index') }}">
+                                <i class="bi bi-person-badge"></i> Investors
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('inventory-products.*') || request()->routeIs('inventory-stock-movements.*') ? 'active' : '' }}" href="{{ route('inventory-products.index') }}">
-                                <i class="bi bi-box-seam"></i> Inventory
+                            <a class="nav-link {{ request()->routeIs('profits.*') ? 'active' : '' }}" href="{{ route('profits.index') }}">
+                                <i class="bi bi-graph-up-arrow"></i> Profits
                             </a>
                         </li>
                         <li class="nav-item">

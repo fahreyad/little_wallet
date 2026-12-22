@@ -2,8 +2,8 @@
 
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\IncomeSourceController;
-use App\Http\Controllers\Admin\InventoryProductController;
-use App\Http\Controllers\Admin\InventoryStockMovementController;
+use App\Http\Controllers\Admin\IncomeSourceInvestorController;
+use App\Http\Controllers\Admin\InvestorController;
 use App\Http\Controllers\Admin\ProfitController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
@@ -24,9 +24,11 @@ Route::middleware('auth')->group(function () {
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::resource('income-sources', IncomeSourceController::class);
+    Route::post('income-sources/{incomeSource}/investors', [IncomeSourceInvestorController::class, 'store'])->name('income-sources.investors.store');
+    Route::put('income-sources/{incomeSource}/investors/{investor}', [IncomeSourceInvestorController::class, 'update'])->name('income-sources.investors.update');
+    Route::delete('income-sources/{incomeSource}/investors/{investor}', [IncomeSourceInvestorController::class, 'destroy'])->name('income-sources.investors.destroy');
+    Route::resource('investors', InvestorController::class);
     Route::resource('profits', ProfitController::class);
-    Route::resource('inventory-products', InventoryProductController::class);
-    Route::resource('inventory-stock-movements', InventoryStockMovementController::class)->only(['index', 'create', 'store', 'destroy']);
 
     Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
     Route::get('reports/monthly/{month}', [ReportController::class, 'monthly'])->name('reports.monthly');

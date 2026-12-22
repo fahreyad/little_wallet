@@ -23,6 +23,7 @@
                         <th>Name</th>
                         <th>Description</th>
                         <th class="text-end">Invested Money</th>
+                        <th>Investors</th>
                         <th>Status</th>
                         <th class="text-end">Actions</th>
                     </tr>
@@ -33,6 +34,17 @@
                             <td class="fw-medium">{{ $source->name }}</td>
                             <td class="text-secondary">{{ $source->description ?: '—' }}</td>
                             <td class="text-end font-monospace">{{ number_format($source->investment_amount, 2) }}</td>
+                            <td class="small">
+                                @forelse($source->investors as $inv)
+                                    <div class="text-nowrap">
+                                        <a href="{{ route('investors.show', $inv) }}" class="text-decoration-none">{{ $inv->name }}</a>
+                                        <span class="font-monospace">{{ number_format($inv->pivot->invested_amount, 2) }}</span>
+                                        <span class="text-secondary">({{ number_format($inv->pivot->profit_share_percentage, 2) }}%)</span>
+                                    </div>
+                                @empty
+                                    <span class="text-secondary">—</span>
+                                @endforelse
+                            </td>
                             <td>
                                 <span class="badge {{ $source->is_active ? 'bg-success-subtle text-success-emphasis' : 'bg-secondary-subtle text-secondary-emphasis' }} rounded-pill">
                                     {{ $source->is_active ? 'Active' : 'Inactive' }}
@@ -56,7 +68,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="text-center py-5 text-secondary">
+                            <td colspan="6" class="text-center py-5 text-secondary">
                                 <i class="bi bi-diagram-3 fs-2 d-block mb-2"></i>
                                 No income sources found.
                             </td>
@@ -67,8 +79,8 @@
         </div>
     </div>
     @if($incomeSources->hasPages())
-        <div class="card-footer bg-transparent">
-            {{ $incomeSources->links() }}
+        <div class="card-footer bg-transparent py-3">
+            {{ $incomeSources->onEachSide(1)->links() }}
         </div>
     @endif
 </div>

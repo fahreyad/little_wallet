@@ -44,6 +44,38 @@
     </div>
 </div>
 
+@if($sourceTotals->isNotEmpty())
+<h5 class="fw-bold mb-3">By Income Source</h5>
+<div class="row g-3 mb-4">
+    @foreach($sourceTotals as $row)
+        <div class="col-sm-6 col-lg-4 col-xl-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <h6 class="fw-bold mb-0 text-truncate" title="{{ $row->source?->name }}">
+                            @if($row->source)
+                                <a href="{{ route('income-sources.show', $row->source) }}" class="text-decoration-none text-reset">{{ $row->source->name }}</a>
+                            @else
+                                Unknown source
+                            @endif
+                        </h6>
+                        <span class="badge bg-secondary-subtle text-secondary-emphasis rounded-pill">{{ $row->records }} {{ Str::plural('record', $row->records) }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span class="text-secondary small">Amount</span>
+                        <span class="font-monospace fw-semibold">{{ number_format($row->amount, 2) }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mt-1">
+                        <span class="text-secondary small">Total Amount</span>
+                        <span class="font-monospace fw-semibold">{{ number_format($row->total_amount, 2) }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    @endforeach
+</div>
+@endif
+
 <div class="card">
     <div class="card-header bg-transparent pt-4 pb-0 border-bottom-0">
         <h5 class="card-title fw-bold mb-0">Profit Records</h5>

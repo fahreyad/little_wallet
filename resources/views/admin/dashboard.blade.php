@@ -95,51 +95,6 @@
             </div>
         </div>
     </div>
-    <div class="col-md-3">
-        <div class="card stat-card text-bg-primary h-100">
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-start">
-                    <div>
-                        <h5 class="card-title">Inventory Products</h5>
-                        <p class="card-text display-6">{{ $inventoryProductTotal }}</p>
-                    </div>
-                    <div class="bg-white bg-opacity-25 rounded-3 p-2">
-                        <i class="bi bi-box-seam fs-4"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-3">
-        <div class="card stat-card {{ $lowStockProducts > 0 ? 'text-bg-danger' : 'text-bg-success' }} h-100">
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-start">
-                    <div>
-                        <h5 class="card-title">Low Stock Items</h5>
-                        <p class="card-text display-6">{{ $lowStockProducts }}</p>
-                    </div>
-                    <div class="bg-white bg-opacity-25 rounded-3 p-2">
-                        <i class="bi bi-bell fs-4"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-3">
-        <div class="card stat-card text-bg-info h-100">
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-start">
-                    <div>
-                        <h5 class="card-title">Inventory Value</h5>
-                        <p class="card-text display-6">{{ number_format($totalInventoryValue, 2) }}</p>
-                    </div>
-                    <div class="bg-white bg-opacity-25 rounded-3 p-2">
-                        <i class="bi bi-boxes fs-4"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 </div>
 
 <div class="row g-4">

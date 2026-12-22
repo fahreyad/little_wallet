@@ -9,21 +9,30 @@ if [ ! -f database/database.sqlite ]; then
     touch database/database.sqlite
 fi
 
+mkdir -p storage/framework/{sessions,views,cache} storage/logs storage/app/public bootstrap/cache
+
 # Set permissions only on directories the application needs to write to.
 # This avoids changing ownership of the entire source tree on the host.
-chown -R www-data:www-data storage bootstrap/cache database
-touch database/database.sqlite
-chown www-data:www-data database/database.sqlite
-chmod -R 775 storage bootstrap/cache database
-chmod 664 database/database.sqlite
+# On bind mounts (local docker, rootless docker, NFS) chown can be denied.
+# Don't abort in that case; fall back to world-writable so PHP-FPM can still write.
+if ! chown -R www-data:www-data storage bootstrap/cache database 2>/dev/null; then
+    echo "chown not permitted on bind mount; falling back to chmod a+rwX"
+    chmod -R a+rwX storage bootstrap/cache database 2>/dev/null || true
+else
+    chmod -R 775 storage bootstrap/cache database 2>/dev/null || true
+fi
+touch database/database.sqlite 2>/dev/null || true
 
 # Install dependencies if vendor is missing
 if [ ! -d vendor ]; then
     composer install --no-interaction --prefer-dist --optimize-autoloader --no-security-blocking
 fi
 
-# Generate app key if missing
-if [ -z "$APP_KEY" ] || [ "$APP_KEY" = "" ]; then
+# Generate an app key only if there is none, neither in the environment nor in .env.
+# (Checking only $APP_KEY regenerated the key on every start, because the key lives
+# in .env rather than the environment. That invalidated every session and logged
+# everyone out.)
+if [ -z "$APP_KEY" ] && ! grep -qE '^APP_KEY=.+' .env 2>/dev/null; then
     php artisan key:generate --no-interaction 2>/dev/null || true
 fi
 

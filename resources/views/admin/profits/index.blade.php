@@ -51,8 +51,8 @@
                         <option value="date_asc" {{ request('sort') == 'date_asc' ? 'selected' : '' }}>Date: Oldest first</option>
                         <option value="amount_desc" {{ request('sort') == 'amount_desc' ? 'selected' : '' }}>Amount: High to Low</option>
                         <option value="amount_asc" {{ request('sort') == 'amount_asc' ? 'selected' : '' }}>Amount: Low to High</option>
-                        <option value="total_desc" {{ request('sort') == 'total_desc' ? 'selected' : '' }}>Total: High to Low</option>
-                        <option value="total_asc" {{ request('sort') == 'total_asc' ? 'selected' : '' }}>Total: Low to High</option>
+                        <option value="total_desc" {{ request('sort') == 'total_desc' ? 'selected' : '' }}>Total Profit: High to Low</option>
+                        <option value="total_asc" {{ request('sort') == 'total_asc' ? 'selected' : '' }}>Total Profit: Low to High</option>
                     </select>
                 </div>
 
@@ -67,12 +67,12 @@
                 </div>
 
                 <div class="col-md-3">
-                    <label for="total_min" class="form-label small fw-medium text-secondary">Total Min</label>
+                    <label for="total_min" class="form-label small fw-medium text-secondary">Total Profit Min</label>
                     <input type="number" step="0.01" class="form-control" id="total_min" name="total_min" value="{{ request('total_min') }}" placeholder="0.00">
                 </div>
 
                 <div class="col-md-3">
-                    <label for="total_max" class="form-label small fw-medium text-secondary">Total Max</label>
+                    <label for="total_max" class="form-label small fw-medium text-secondary">Total Profit Max</label>
                     <input type="number" step="0.01" class="form-control" id="total_max" name="total_max" value="{{ request('total_max') }}" placeholder="0.00">
                 </div>
 
@@ -100,7 +100,15 @@
                         <th>Income Source</th>
                         <th>Date</th>
                         <th class="text-end">Amount</th>
-                        <th class="text-end">Total Amount</th>
+                        <th class="text-end">Total Profit</th>
+                        @foreach($investorColumns as $investor)
+                            <th class="text-end text-nowrap">
+                                <a href="{{ route('investors.show', $investor) }}" class="text-decoration-none">{{ $investor->name }}</a>
+                            </th>
+                        @endforeach
+                        @if($investorColumns->isNotEmpty())
+                            <th class="text-end text-secondary">Unallocated</th>
+                        @endif
                         <th>Notes</th>
                         <th class="text-end">Actions</th>
                     </tr>
@@ -112,6 +120,23 @@
                             <td>{{ $profit->date->format('M d, Y') }}</td>
                             <td class="text-end font-monospace">{{ number_format($profit->amount, 2) }}</td>
                             <td class="text-end font-monospace">{{ number_format($profit->total_amount, 2) }}</td>
+                            @php $sharesByInvestor = $profit->investorShares->keyBy('investor_id'); @endphp
+                            @foreach($investorColumns as $investor)
+                                @php $share = $sharesByInvestor->get($investor->id); @endphp
+                                <td class="text-end font-monospace text-nowrap">
+                                    @if($share)
+                                        {{ number_format($share->amount, 2) }}
+                                        <div class="small text-secondary">{{ number_format($share->percentage, 2) }}%</div>
+                                    @else
+                                        <span class="text-secondary">—</span>
+                                    @endif
+                                </td>
+                            @endforeach
+                            @if($investorColumns->isNotEmpty())
+                                <td class="text-end font-monospace text-secondary">
+                                    {{ $profit->investorShares->isNotEmpty() ? number_format($profit->unallocatedAmount(), 2) : '—' }}
+                                </td>
+                            @endif
                             <td class="text-secondary">{{ $profit->notes ?: '—' }}</td>
                             <td class="text-end">
                                 <a href="{{ route('profits.edit', $profit) }}" class="btn btn-sm btn-outline-warning" title="Edit">
@@ -128,13 +153,32 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="text-center py-5 text-secondary">
+                            <td colspan="{{ 6 + $investorColumns->count() + ($investorColumns->isNotEmpty() ? 1 : 0) }}" class="text-center py-5 text-secondary">
                                 <i class="bi bi-graph-up-arrow fs-2 d-block mb-2"></i>
                                 No profits found.
                             </td>
                         </tr>
                     @endforelse
                 </tbody>
+                @if($profits->isNotEmpty())
+                    <tfoot class="table-light fw-semibold">
+                        <tr>
+                            <td colspan="2">
+                                Total
+                                <div class="small fw-normal text-secondary">all {{ $profits->total() }} filtered profits</div>
+                            </td>
+                            <td class="text-end font-monospace">{{ number_format($totals['amount'], 2) }}</td>
+                            <td class="text-end font-monospace">{{ number_format($totals['total_amount'], 2) }}</td>
+                            @foreach($investorColumns as $investor)
+                                <td class="text-end font-monospace text-nowrap">{{ number_format($investorTotals[$investor->id] ?? 0, 2) }}</td>
+                            @endforeach
+                            @if($investorColumns->isNotEmpty())
+                                <td class="text-end font-monospace text-secondary">{{ number_format($totals['unallocated'], 2) }}</td>
+                            @endif
+                            <td colspan="2"></td>
+                        </tr>
+                    </tfoot>
+                @endif
             </table>
         </div>
     </div>

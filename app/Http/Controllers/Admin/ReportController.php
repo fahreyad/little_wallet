@@ -50,6 +50,17 @@ class ReportController extends Controller
             'total_amount' => $profits->sum('total_amount'),
         ];
 
-        return view('admin.reports.monthly', compact('profits', 'month', 'totals'));
+        $sourceTotals = $profits
+            ->groupBy('income_source_id')
+            ->map(fn ($items) => (object) [
+                'source' => $items->first()->incomeSource,
+                'amount' => $items->sum('amount'),
+                'total_amount' => $items->sum('total_amount'),
+                'records' => $items->count(),
+            ])
+            ->sortByDesc('total_amount')
+            ->values();
+
+        return view('admin.reports.monthly', compact('profits', 'month', 'totals', 'sourceTotals'));
     }
 }

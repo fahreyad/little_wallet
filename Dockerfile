@@ -27,12 +27,12 @@ WORKDIR /var/www/html
 COPY . /var/www/html
 
 # Ensure storage and bootstrap cache are writable
-RUN mkdir -p storage/framework/{sessions,views,cache} \
-    && mkdir -p storage/logs \
-    && mkdir -p bootstrap/cache \
-    && touch database/database.sqlite \
-    && chown -R www-data:www-data /var/www/html \
-    && chmod -R 775 storage bootstrap/cache database
+# RUN mkdir -p storage/framework/{sessions,views,cache} \
+#     && mkdir -p storage/logs \
+#     && mkdir -p bootstrap/cache \
+#     && touch database/database.sqlite \
+#     && chown -R www-data:www-data /var/www/html \
+#     && chmod -R 775 storage bootstrap/cache database
 
 # Install PHP dependencies
 RUN composer install --no-interaction --prefer-dist --optimize-autoloader --no-security-blocking
